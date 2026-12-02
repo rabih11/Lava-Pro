@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lava Pro | لاڤا پرۆ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0f;--card:#14141c;--card2:#1b1b26;--tx:#f3f1ea;--mu:#9a98a6;--ac:#f5b942;--ac2:#ff7a45;--ok:#22c55e;--bd:#26263a;--dg:#ef4444;--on:#1a1200;--sh:0 10px 30px rgba(0,0,0,.55);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(900px 400px at 85% -10%,rgba(245,185,66,.12),transparent 60%),var(--bg);color:var(--tx);font-family:"Noto Kufi Arabic","Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;padding-bottom:170px;min-height:100vh}
+.hero{position:relative;text-align:center;padding:38px 16px 62px}
+.logo{width:68px;height:68px;margin:0 auto 12px;border-radius:22px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-size:32px;box-shadow:0 10px 30px rgba(245,185,66,.35)}
+.hero h1{margin:0;font-size:36px;font-weight:800;letter-spacing:2px;background:linear-gradient(90deg,#fff,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:8px 0 0;color:var(--mu);font-size:14px}
+.gear{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;width:40px;height:40px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:18px;cursor:pointer}
+.w{max-width:960px;margin:-28px auto 0;padding:0 12px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:22px;box-shadow:var(--sh);padding:10px}
+.search{width:100%;margin-bottom:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;border:1px solid transparent;background:var(--card2);color:var(--mu);padding:9px 14px;border-radius:14px;font:inherit;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+.tabs button b{font-size:22px;font-weight:400}
+.tabs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on);font-weight:700;box-shadow:0 8px 18px rgba(245,185,66,.3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.ic{overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center;font-size:46px;background:radial-gradient(circle at 50% 120%,rgba(245,185,66,.22),transparent 70%),var(--card2)}
+.bd{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.n{font-weight:600;font-size:14.5px;line-height:1.5;min-height:44px}
+.p{color:var(--ac);font-weight:800;font-size:17px}
+.st{font-size:12px;color:var(--mu)}.st.low{color:var(--ac2)}
+.out{background:rgba(239,68,68,.12);color:var(--dg);font-size:13px;text-align:center;padding:9px;border-radius:12px}
+.q{display:flex;align-items:center;justify-content:space-between;background:var(--card2);border-radius:14px;padding:4px}
+.q button{width:36px;height:36px;border:0;border-radius:11px;background:var(--ac);color:var(--on);font-size:20px;font-weight:800;cursor:pointer}
+.q button.m{background:var(--bd);color:var(--tx)}.q button:disabled{opacity:.35}.q span{font-weight:800}
+.empty{text-align:center;color:var(--mu);padding:50px 0}
+.bar{position:fixed;inset:auto 0 0 0;z-index:9;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(20,20,28,.96);border-top:1px solid var(--bd);backdrop-filter:blur(10px)}
+.bar .in{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px}.bar input{flex:1 1 140px;min-width:0}.bar .wa{flex:1 1 100%;justify-content:center}
+input,select{font:inherit;padding:11px;border:1px solid var(--bd);border-radius:12px;background:var(--card2);color:var(--tx)}
+.wa{flex:none;display:flex;align-items:center;text-decoration:none;border-radius:12px;background:var(--ok);color:#04210f;font-weight:800;font-size:14px;padding:11px 16px}
+.wa.off{background:var(--bd);color:var(--mu);pointer-events:none;font-weight:400}
+.btn{border:0;border-radius:10px;background:var(--ac);color:var(--on);font:inherit;font-weight:700;font-size:14px;padding:9px 14px;cursor:pointer}
+.btn.g{background:var(--bd);color:var(--tx)}.btn.r{background:var(--dg);color:#fff}.btn.b{background:#3b82f6;color:#fff}
+.mini{display:flex;gap:6px;flex-wrap:wrap}.mini .btn{flex:1;padding:7px}.mini input{width:100%;padding:7px}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.7);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 20px}
+.sheet{width:100%;max-width:520px;background:var(--card);border:1px solid var(--ac);border-radius:22px;padding:16px;display:grid;gap:12px;box-shadow:var(--sh)}
+.sheet .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sheet input[type=text],.sheet input[type=number],.sheet input[type=password]{flex:1;min-width:120px}
+.sheet h3{margin:0;display:flex;justify-content:space-between;align-items:center}
+.x{border:0;background:var(--bd);color:var(--tx);width:34px;height:34px;border-radius:10px;font-size:16px;cursor:pointer}
+.ic img{width:100%;height:100%;object-fit:contain;display:block}.sheet input[type=file]{flex:1;min-width:0}
+.err{color:var(--dg);font-size:13px}.ok2{color:var(--ok);font-size:13px}.lbl{font-size:12px;color:var(--mu)}
+.dt{width:100%}.desc{white-space:pre-wrap;line-height:1.9;font-size:14.5px}
+.sheet textarea{width:100%;font:inherit;padding:11px;border:1px solid var(--bd);border-radius:12px;background:var(--card2);color:var(--tx);resize:vertical}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="data">{"items":[{"id":"a1","n":"نموونە: ئایفۆن 15","p":900000,"c":"mobile","q":5},{"id":"a2","n":"نموونە: ئێرپۆدز","p":45000,"c":"headphone","q":12},{"id":"a3","n":"نموونە: شەحنەکێ 25W","p":15000,"c":"charger","q":2},{"id":"a4","n":"نموونە: کێبلا Type-C","p":5000,"c":"cable","q":0},{"id":"i1796112704214","n":"13 pro max","p":700000,"c":"mobile","q":5}]}</script>
+<script>
+const PHONE="9647512397117",PASS="1010rrrr";
+const CATS=[["mobile","موبایل","📱"],["headphone","هێدفون","🎧"],["charger","شەحن","🔌"],["cable","کێبل","🪢"],["other","یێن دی","🛍️"]];
+const ICON=Object.fromEntries(CATS.map(c=>[c[0],c[2]]));
+let S=JSON.parse(document.getElementById("data").textContent);
+S.items.forEach(i=>{if(i.q==null)i.q=i.s?5:0;delete i.s});
+let detail=null,tab="mobile",cart={},isAdmin=false,showAdm=false,dirty=false,editing=null,cname="",cphone="",q="",note="",noteOk=false,delId=null;
+const RID=Math.floor(Math.random()*900000+100000);
+const $=document.getElementById("app");
+const fmt=n=>Number(n).toLocaleString("en-US")+" د.ع";
+function h(t,a,...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(x==="class")e.className=v;else if(x.startsWith("on"))e[x]=v;else if(v!==false&&v!=null)e.setAttribute(x,v)}k.flat().forEach(c=>e.append(c));return e}
+function total(){let t=0,c=0;for(const i of S.items){const n=cart[i.id]||0;t+=n*i.p;c+=n}return{t,c}}
+function msg(){
+  const{t}=total();
+  let m="🧾 *پسولەیا Lava Pro*\nژمارە: #"+RID+"\nرێکەفت: "+new Date().toLocaleDateString("en-GB")+"\n📞 ژمارا دکانێ: 07512397117\n";
+  m+="ناڤ: "+cname.trim()+"\n";m+="ژمارا تە: "+cphone.trim()+"\n";
+  m+="\n";let k=0;
+  for(const i of S.items){const n=cart[i.id]||0;if(n){k++;m+=k+") "+i.n+" × "+n+" = "+fmt(n*i.p)+"\n"}}
+  return m+"\n*کۆمێ گشتی: "+fmt(t)+"*";
+}
+function ready(){return cname.trim().length>0&&(cphone.match(/\d/g)||[]).length>=10}
+function waText(){const{c,t}=total();if(!c)return "سەلەکا تە ڤالایە";if(!ready())return "ناڤ و ژمارا خۆ بنڤێسە (پێدڤییە)";return `💬 ناردنا پسولێ (${c}) • ${fmt(t)}`}
+function refreshWa(){const a=document.getElementById("wa");if(!a)return;const ok=total().c>0&&ready();a.className="wa"+(ok?"":" off");if(ok)a.setAttribute("href",link());else a.removeAttribute("href");a.textContent=waText()}
+function link(){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg())}
+function render(){
+  const sy=scrollY;$.replaceChildren();
+  $.append(h("div",{class:"hero"},h("button",{class:"gear",onclick:()=>{showAdm=true;note="";render()}},"⚙️"),
+    h("div",{class:"logo"},"📱"),h("h1",{},"Lava Pro"),h("p",{},"موبایل • هێدفون • شەحن • کێبل — هەلبژێرە و ب وەتسئاپ بنێرە")));
+  const w=h("div",{class:"w"});$.append(w);
+  const s=h("input",{class:"search",type:"text",placeholder:"🔍 لێگەریان ل ناڤ کەلوپەلان...",value:q,oninput:e=>{q=e.target.value;grid()}});
+  w.append(h("div",{class:"panel"},s,h("div",{class:"tabs"},CATS.map(([k,l,e])=>h("button",{class:k===tab?"on":"",onclick:()=>{tab=k;render()}},h("b",{},e),l)))));
+  w.append(h("div",{id:"g"}));grid();
+  const{c}=total();
+  $.append(h("div",{class:"bar"},h("div",{class:"in"},
+    h("input",{type:"text",placeholder:"ناڤێ تە (پێدڤییە) *",value:cname,oninput:e=>{cname=e.target.value;refreshWa()}}),h("input",{type:"tel",dir:"ltr",inputmode:"tel",placeholder:"ژمارا تە (پێدڤییە) *",value:cphone,oninput:e=>{cphone=e.target.value;refreshWa()}}),
+    h("a",{id:"wa",class:"wa"+((total().c&&ready())?"":" off"),href:(total().c&&ready())?link():null,target:"_blank",rel:"noopener"},waText()))));
+  if(detail&&!showAdm)$.append(detailModal());
+  if(showAdm)$.append(h("div",{class:"modal",onclick:e=>{if(e.target.classList.contains("modal")){showAdm=false;render()}}},isAdmin?adminPanel():loginBox()));
+  scrollTo(0,sy);
+}
+function grid(){
+  const g=document.getElementById("g");g.replaceChildren();
+  const f=q.trim().toLowerCase();
+  const list=S.items.filter(i=>i.c===tab&&(!f||i.n.toLowerCase().includes(f)));
+  g.append(list.length?h("div",{class:"grid"},list.map(card)):h("div",{class:"empty"},"هێشتا چ کەلوپەل نینن"));
+}
+function card(i){
+  const n=cart[i.id]||0;
+  const ctl=i.q<=0?h("div",{class:"out"},"نەماوە"):h("div",{class:"q"},
+    h("button",{onclick:()=>{cart[i.id]=n+1;render()},disabled:n>=i.q?"true":null},"+"),h("span",{},String(n)),
+    h("button",{class:"m",onclick:()=>{if(n>0){cart[i.id]=n-1;render()}}},"−"));
+  const stock=i.q>0?h("div",{class:"st"+(i.q<=3?" low":"")},"ماوە: "+i.q+" دانە"):"";
+  let adm="";
+  if(isAdmin){
+    const qi=h("input",{type:"number",min:"0",value:i.q,onchange:e=>{i.q=Math.max(0,parseInt(e.target.value)||0);if((cart[i.id]||0)>i.q)cart[i.id]=i.q;dirty=true;render()}});
+    adm=h("div",{class:"mini"},h("div",{class:"lbl"},"ژمارا ماین:"),qi,
+      h("button",{class:"btn g",onclick:()=>{editing=i.id;showAdm=true;render()}},"دەستکاری"),
+      h("button",{class:"btn r",onclick:()=>{if(delId===i.id){S.items=S.items.filter(x=>x.id!==i.id);delete cart[i.id];delId=null;dirty=true}else delId=i.id;render()}},delId===i.id?"دڵنیای؟":"ژێبرن"));
+  }
+  return h("div",{class:"card"},iconEl(i),h("div",{class:"bd"},h("div",{class:"n"},i.n),h("div",{class:"p"},fmt(i.p)),stock,h("button",{class:"btn g dt",onclick:()=>{detail=i.id;render()}},"ℹ️ شروڤەکرن"),ctl,adm));
+}
+function iconEl(i){const d=h("div",{class:"ic"});const em=ICON[i.c]||"🛍️";if(i.img){const im=h("img",{src:i.img,alt:""});im.onerror=()=>d.replaceChildren(em);d.append(im)}else d.append(em);return d}
+function detailModal(){
+  const i=S.items.find(x=>x.id===detail);
+  if(!i){detail=null;return ""}
+  const n=cart[i.id]||0;
+  const ic=iconEl(i);ic.style.cssText="max-width:320px;width:100%;margin:auto;border-radius:16px";
+  const add=i.q<=0?h("div",{class:"out"},"نەماوە"):h("button",{class:"btn",style:"width:100%;padding:12px",disabled:n>=i.q?"true":null,onclick:()=>{cart[i.id]=n+1;render()}},n?"+ دانەکا دی ("+n+" د سەلەیێ دا)":"➕ زێدەکرن بۆ سەلەیێ");
+  return h("div",{class:"modal",onclick:e=>{if(e.target.classList.contains("modal")){detail=null;render()}}},
+    h("div",{class:"sheet"},h("h3",{},i.n,h("button",{class:"x",onclick:()=>{detail=null;render()}},"✕")),
+      ic,h("div",{class:"p"},fmt(i.p)),
+      h("div",{class:"st"},i.q>0?"ماوە: "+i.q+" دانە":"نەماوە"),
+      h("div",{class:"desc"},i.d&&i.d.trim()?i.d:"هێشتا شروڤە نەهاتیە زێدەکرن."),add));
+}
+function closeBtn(){return h("button",{class:"x",onclick:()=>{showAdm=false;editing=null;render()}},"✕")}
+function loginBox(){
+  const p=h("input",{type:"password",placeholder:"ژمارا نهێنی",autocomplete:"off"});
+  const go=()=>{if(p.value===PASS){isAdmin=true;note="";render()}else{note="ژمارا نهێنی یا خەلەتە";render()}};
+  p.onkeydown=e=>{if(e.key==="Enter")go()};
+  return h("div",{class:"sheet"},h("h3",{},"🔒 ئەدمین",closeBtn()),h("div",{class:"row"},p,h("button",{class:"btn",onclick:go},"ڤەکرن")),note?h("div",{class:"err"},note):"");
+}
+function adminPanel(){
+  const cur=S.items.find(x=>x.id===editing)||{n:"",p:"",c:tab,q:1};
+  const n=h("input",{type:"text",placeholder:"ناڤێ کەلوپەلی",value:cur.n});
+  const p=h("input",{type:"number",placeholder:"بها (دینار)",value:cur.p});
+  const qt=h("input",{type:"number",min:"0",placeholder:"چەند دانە ماینە",value:cur.q});
+  const dsc=h("textarea",{placeholder:"شروڤە / سالوخەتێن بەرهەمی (ب دلخوازی)",rows:"4"});dsc.value=cur.d||"";
+  const c=h("select",{},CATS.map(([k,l])=>h("option",{value:k,selected:k===cur.c?"true":null},l)));
+  let img=cur.img||"";
+  const pv=h("div",{class:"ic",style:"width:100%;max-width:220px;margin:auto;border-radius:14px"});
+  const showPv=()=>{pv.replaceChildren();if(img){const im=h("img",{src:img,alt:""});im.onerror=()=>pv.replaceChildren("⚠️ لینک کار ناکەت");pv.append(im)}else pv.append("🖼️ بێ وێنە")};
+  showPv();
+  const file=h("input",{type:"file",accept:"image/*"});
+  file.onchange=()=>{const f=file.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height));const cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);img=cv.toDataURL("image/jpeg",0.78);showPv()};im.src=r.result};r.readAsDataURL(f)};
+  const url=h("input",{type:"text",placeholder:"یان لینکێ وێنەی (گوگل/درایڤ)",dir:"ltr"});
+  url.onchange=()=>{let u=url.value.trim();if(!u)return;const m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/.*[?&]id=([\w-]+)/);if(m)u="https://drive.google.com/thumbnail?id="+m[1]+"&sz=w800";img=u;showPv()};
+  const rm=h("button",{class:"btn g",onclick:()=>{img="";showPv()}},"لابرنا وێنەی");
+  const save=h("button",{class:"btn",onclick:()=>{
+    if(url.value.trim())url.onchange();
+    if(!n.value.trim()||p.value===""||qt.value===""){note="ناڤ و بها و ژمارا ماین بنڤیسە";noteOk=false;return render()}
+    const o={n:n.value.trim(),p:Number(p.value),c:c.value,q:Math.max(0,parseInt(qt.value)||0),img,d:dsc.value.trim()};
+    if(editing)Object.assign(cur,o);else S.items.push({id:"i"+Date.now(),...o});
+    editing=null;tab=o.c;dirty=true;note="زێدە/نویکرن هاتە کرن ✓ — پاشی پاشکەفت بکە";noteOk=true;render()}},editing?"نویکرن":"+ زێدەکرن");
+  const row=h("div",{class:"row"},save);
+  if(editing)row.append(h("button",{class:"btn g",onclick:()=>{editing=null;note="";render()}},"هەلوەشاندن"));
+  if(dirty)row.append(h("button",{class:"btn b",onclick:publish},"💾 دابەزاندنا فایلا نوی"));
+  row.append(h("button",{class:"btn g",onclick:()=>{isAdmin=false;showAdm=false;editing=null;note="";render()}},"🔓 دەرکەتن"));
+  return h("div",{class:"sheet"},h("h3",{},"⚙️ پانێلا ئەدمین",closeBtn()),
+    h("div",{class:"row"},n),h("div",{class:"row"},p,qt),h("div",{class:"row"},dsc),h("div",{class:"row"},c),h("div",{class:"row"},pv),h("div",{class:"row"},file),h("div",{class:"row"},url,rm),row,
+    h("div",{class:"lbl"},"ژمارا ماین ژ سەر هەر کارتەکێ ژی دکارێ بگوهرێ."),
+    note?h("div",{class:noteOk?"ok2":"err"},note):"");
+}
+async function publish(){
+  try{
+    const d=document.documentElement.cloneNode(true);
+    d.querySelector("#data").textContent=JSON.stringify(S).replace(/</g,"\\u003c");
+    d.querySelector("#app").replaceChildren();
+    const blob=new Blob(["<!doctype html>\n"+d.outerHTML],{type:"text/html"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="index.html";
+    document.body.append(a);a.click();a.remove();
+    note="فایلا نوی هاتە دابەزاندن (index.html). ئەو ل Netlify ب سەر یا کەڤن دا بارکە";noteOk=true;render();
+  }catch(e){note="هەلەیەک روویدا: "+(e&&e.message||e);noteOk=false;render()}
+}
+render();
+</script>
+</body>
+</html>
